@@ -5,8 +5,13 @@ import Hero from "./components/Hero";
 import Destinations from "./components/Destinations";
 import DestinationDetails from "./pages/DestinationDetails";
 import Map from "./components/Map";
+import TripPlanner from "./components/TripPlanner";
+
+import { useTripPlanner } from "./hooks/useTripPlanner";
 
 function App() {
+  const { selectedPlaces, addPlace, removePlace, clearTrip } = useTripPlanner();
+
   return (
     <BrowserRouter>
       <Navbar />
@@ -18,7 +23,15 @@ function App() {
             <>
               <Hero />
               <Destinations />
-              <Map />
+
+              <Map selectedPlaces={selectedPlaces} />
+
+              <TripPlanner
+                selectedPlaces={selectedPlaces}
+                addPlace={addPlace}
+                removePlace={removePlace}
+                clearTrip={clearTrip}
+              />
             </>
           }
         />
