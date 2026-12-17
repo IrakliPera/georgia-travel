@@ -6,11 +6,20 @@ import Destinations from "./components/Destinations";
 import DestinationDetails from "./pages/DestinationDetails";
 import Map from "./components/Map";
 import TripPlanner from "./components/TripPlanner";
-
+import Footer from "./components/Footer";
 import { useTripPlanner } from "./hooks/useTripPlanner";
 
 function App() {
-  const { selectedPlaces, addPlace, removePlace, clearTrip } = useTripPlanner();
+  const {
+    selectedPlaces,
+    visitDates,
+    dateErrors,
+    addPlace,
+    removePlace,
+    clearTrip,
+    movePlace,
+    updateVisitDate,
+  } = useTripPlanner();
 
   return (
     <BrowserRouter>
@@ -28,9 +37,13 @@ function App() {
 
               <TripPlanner
                 selectedPlaces={selectedPlaces}
+                visitDates={visitDates}
+                dateErrors={dateErrors}
                 addPlace={addPlace}
                 removePlace={removePlace}
                 clearTrip={clearTrip}
+                movePlace={movePlace}
+                updateVisitDate={updateVisitDate}
               />
             </>
           }
@@ -38,6 +51,7 @@ function App() {
 
         <Route path="/destination/:id" element={<DestinationDetails />} />
       </Routes>
+      <Footer />
     </BrowserRouter>
   );
 }

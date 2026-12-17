@@ -1,21 +1,40 @@
 @import "tailwindcss";
 
-* {
+/* ყველა ელემენტის ზომის კონტროლი */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+/* გვერდის ძირითადი პარამეტრები */
 html {
+  width: 100%;
+  max-width: 100%;
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  margin: 0;
+  width: 100%;
+  max-width: 100%;
   min-width: 320px;
+  margin: 0;
+  overflow-x: clip;
+
   font-family: Arial, sans-serif;
   background: #ffffff;
   color: #171717;
 }
 
+/* React-ის ძირითადი კონტეინერი */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+/* ღილაკები და ბმულები */
 button,
 a {
   font: inherit;
@@ -23,4 +42,10 @@ a {
 
 button {
   cursor: pointer;
+}
+
+/* სურათებისა და SVG ელემენტების კონტროლი */
+img,
+svg {
+  max-width: 100%;
 }
